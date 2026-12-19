@@ -258,10 +258,10 @@ const Ht = (e, t) => {
   let r, n = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", a = Y;
   for (let o = 0; o < s; o++) {
     const l = e[o];
-    let p, u, h = -1, g = 0;
-    for (; g < l.length && (a.lastIndex = g, u = a.exec(l), u !== null); ) g = a.lastIndex, a === Y ? u[1] === "!--" ? a = Ye : u[1] !== void 0 ? a = Qe : u[2] !== void 0 ? (ut.test(u[2]) && (r = RegExp("</" + u[2], "g")), a = P) : u[3] !== void 0 && (a = P) : a === P ? u[0] === ">" ? (a = r ?? Y, h = -1) : u[1] === void 0 ? h = -2 : (h = a.lastIndex - u[2].length, p = u[1], a = u[3] === void 0 ? P : u[3] === '"' ? tt : et) : a === tt || a === et ? a = P : a === Ye || a === Qe ? a = Y : (a = P, r = void 0);
-    const m = a === P && e[o + 1].startsWith("/>") ? " " : "";
-    n += a === Y ? l + Ct : h >= 0 ? (i.push(p), l.slice(0, h) + dt + l.slice(h) + S + m) : l + S + (h === -2 ? o : m);
+    let p, u, h = -1, m = 0;
+    for (; m < l.length && (a.lastIndex = m, u = a.exec(l), u !== null); ) m = a.lastIndex, a === Y ? u[1] === "!--" ? a = Ye : u[1] !== void 0 ? a = Qe : u[2] !== void 0 ? (ut.test(u[2]) && (r = RegExp("</" + u[2], "g")), a = P) : u[3] !== void 0 && (a = P) : a === P ? u[0] === ">" ? (a = r ?? Y, h = -1) : u[1] === void 0 ? h = -2 : (h = a.lastIndex - u[2].length, p = u[1], a = u[3] === void 0 ? P : u[3] === '"' ? tt : et) : a === tt || a === et ? a = P : a === Ye || a === Qe ? a = Y : (a = P, r = void 0);
+    const g = a === P && e[o + 1].startsWith("/>") ? " " : "";
+    n += a === Y ? l + Ct : h >= 0 ? (i.push(p), l.slice(0, h) + dt + l.slice(h) + S + g) : l + S + (h === -2 ? o : g);
   }
   return [_t(e, n + (e[s] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
 };
@@ -278,15 +278,15 @@ class _e {
     for (; (r = D.nextNode()) !== null && l.length < o; ) {
       if (r.nodeType === 1) {
         if (r.hasAttributes()) for (const h of r.getAttributeNames()) if (h.endsWith(dt)) {
-          const g = u[a++], m = r.getAttribute(h).split(S), f = /([.?@])?(.*)/.exec(g);
-          l.push({ type: 1, index: n, name: f[2], strings: m, ctor: f[1] === "." ? jt : f[1] === "?" ? Dt : f[1] === "@" ? Ot : Ee }), r.removeAttribute(h);
+          const m = u[a++], g = r.getAttribute(h).split(S), f = /([.?@])?(.*)/.exec(m);
+          l.push({ type: 1, index: n, name: f[2], strings: g, ctor: f[1] === "." ? zt : f[1] === "?" ? Dt : f[1] === "@" ? Ot : Ee }), r.removeAttribute(h);
         } else h.startsWith(S) && (l.push({ type: 6, index: n }), r.removeAttribute(h));
         if (ut.test(r.tagName)) {
-          const h = r.textContent.split(S), g = h.length - 1;
-          if (g > 0) {
+          const h = r.textContent.split(S), m = h.length - 1;
+          if (m > 0) {
             r.textContent = Se ? Se.emptyScript : "";
-            for (let m = 0; m < g; m++) r.append(h[m], ue()), D.nextNode(), l.push({ type: 2, index: ++n });
-            r.append(h[g], ue());
+            for (let g = 0; g < m; g++) r.append(h[g], ue()), D.nextNode(), l.push({ type: 2, index: ++n });
+            r.append(h[m], ue());
           }
         }
       } else if (r.nodeType === 8) if (r.data === ht) l.push({ type: 2, index: n });
@@ -308,7 +308,7 @@ function B(e, t, s = e, i) {
   const n = pe(t) ? void 0 : t._$litDirective$;
   return r?.constructor !== n && (r?._$AO?.(!1), n === void 0 ? r = void 0 : (r = new n(e), r._$AT(e, s, i)), i !== void 0 ? (s._$Co ??= [])[i] = r : s._$Cl = r), r !== void 0 && (t = B(e, r._$AS(e, t.values), r, i)), t;
 }
-class zt {
+class jt {
   constructor(t, s) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = s;
   }
@@ -370,7 +370,7 @@ class ye {
     const { values: s, _$litType$: i } = t, r = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = _e.createElement(_t(i.h, i.h[0]), this.options)), i);
     if (this._$AH?._$AD === r) this._$AH.p(s);
     else {
-      const n = new zt(r, this), a = n.u(this.options);
+      const n = new jt(r, this), a = n.u(this.options);
       n.p(s), this.T(a), this._$AH = n;
     }
   }
@@ -420,7 +420,7 @@ class Ee {
     t === d ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class jt extends Ee {
+class zt extends Ee {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -690,7 +690,7 @@ function b(e) {
   const s = Number(t);
   return Number.isFinite(s) ? s : null;
 }
-function gt(e) {
+function mt(e) {
   switch (e) {
     case "bpm":
     case "breaths/min":
@@ -713,19 +713,19 @@ function gt(e) {
 function he(e) {
   return e >= 90 ? `${Math.floor(e / 60)}h ${Math.round(e % 60)}m` : `${Le(e, e >= 10 ? 0 : 1)} min`;
 }
-function mt(e, t, s, i) {
+function gt(e, t, s, i) {
   if (e == null || Number.isNaN(e)) return "—";
   const r = i ?? t;
   if (t === "min") return he(e);
   if (t === "s") return (function(a) {
     return a >= 3600 ? `${Math.floor(a / 3600)}h ${Math.floor(a % 3600 / 60)}m` : a >= 90 ? `${Math.floor(a / 60)}m ${Math.round(a % 60)}s` : `${Math.round(a)}s`;
   })(e);
-  const n = Le(e, s ?? gt(t));
+  const n = Le(e, s ?? mt(t));
   return r ? `${n} ${r}` : n;
 }
 function Ce(e, t, s) {
   if (e === null || Number.isNaN(e)) return "—";
-  const i = e > 0 ? "+" : "", r = Le(e, s ?? gt(t));
+  const i = e > 0 ? "+" : "", r = Le(e, s ?? mt(t));
   return t ? `${i}${r} ${t}` : `${i}${r}`;
 }
 function yt(e, t, s) {
@@ -772,13 +772,13 @@ function Jt(e, t) {
   }
   return {};
 }
-function ge(e, t) {
+function me(e, t) {
   const s = t.entity ?? "", i = s ? e?.states?.[s] : void 0, r = t.unit_override ?? i?.attributes?.unit_of_measurement, n = (function(a) {
     return a ? b(a.state) : null;
   })(i);
-  return { value: n, unit: r, text: mt(n, r, t.decimals, t.unit_override), entity: i };
+  return { value: n, unit: r, text: gt(n, r, t.decimals, t.unit_override), entity: i };
 }
-function me(e, t) {
+function ge(e, t) {
   return e.name || t?.attributes?.friendly_name || (e.entity ? e.entity.split(".").slice(1).join(".") : "Metric");
 }
 const ve = { en: { "card.activity_title": "Activity", "card.vitals_title": "Vitals", "card.sleep_title": "Sleep", "card.body_title": "Body Metrics", "card.workouts_title": "Workouts", "card.overview_title": "Overview", "label.goal": "Goal", "label.of_goal": "{percent}% of goal", "label.total": "Total", "label.duration": "Duration", "label.energy": "Energy", "label.distance": "Distance", "label.asleep": "Asleep", "label.in_bed": "In bed", "label.core": "Core", "label.deep": "Deep", "label.rem": "REM", "label.unknown": "Unknown", "label.no_data": "No data", "label.no_previous": "No previous reading", "label.low": "Low", "label.high": "High", "label.ok": "OK", "label.trend": "Trend", "label.period.current": "Current", "label.period.today": "Today", "label.period.7d": "7 days", "label.period.30d": "30 days", "action.auto_detect": "Auto-detect metrics", "action.apply_suggestions": "Apply suggestions", "label.suggestions": "Suggestions", "label.history": "History", "label.history_window_days": "History window (days)", "label.history_points": "History points", "label.vs_previous": "vs previous {period}", "label.workout": "Workout", "label.workouts": "Workouts" }, es: { "card.activity_title": "Actividad", "card.vitals_title": "Signos vitales", "card.sleep_title": "Sueño", "card.body_title": "Métricas corporales", "label.goal": "Meta", "label.total": "Total", "label.no_data": "Sin datos", "label.low": "Bajo", "label.high": "Alto", "label.ok": "OK", "action.auto_detect": "Detectar métricas", "action.apply_suggestions": "Aplicar sugerencias", "label.history": "Historial", "label.workout": "Entrenamiento", "label.workouts": "Entrenamientos" }, de: { "card.activity_title": "Aktivität", "card.vitals_title": "Vitalwerte", "card.sleep_title": "Schlaf", "card.body_title": "Körperwerte", "card.workouts_title": "Trainings", "card.overview_title": "Übersicht", "label.goal": "Ziel", "label.of_goal": "{percent} % vom Ziel", "label.total": "Gesamt", "label.duration": "Dauer", "label.energy": "Energie", "label.distance": "Distanz", "label.asleep": "Geschlafen", "label.in_bed": "Im Bett", "label.core": "Kernschlaf", "label.deep": "Tiefschlaf", "label.rem": "REM", "label.unknown": "Unbekannt", "label.no_data": "Keine Daten", "label.no_previous": "Kein Vergleichswert", "label.low": "Niedrig", "label.high": "Hoch", "label.ok": "OK", "label.trend": "Trend", "label.period.current": "Aktuell", "label.period.today": "Heute", "label.period.7d": "7 Tage", "label.period.30d": "30 Tage", "action.auto_detect": "Messwerte automatisch erkennen", "action.apply_suggestions": "Vorschläge übernehmen", "label.suggestions": "Vorschläge", "label.history": "Verlauf", "label.history_window_days": "Verlaufszeitraum (Tage)", "label.history_points": "Verlaufspunkte", "label.vs_previous": "ggü. vorherigem Zeitraum: {period}", "label.workout": "Training", "label.workouts": "Trainings" } };
@@ -816,7 +816,7 @@ async function rt(e, t, s, i) {
     ke[r] = n;
     const l = await e.callApi?.("GET", o), p = Array.isArray(l) ? l[0] : void 0;
     if (!p || !p.length) return be.set(r, { ts: n, value: null }), null;
-    const u = [...p].reverse().find((g) => b(g.state) !== null), h = u ? b(u.state) : null;
+    const u = [...p].reverse().find((m) => b(m.state) !== null), h = u ? b(u.state) : null;
     return be.set(r, { ts: n, value: h }), h;
   } catch {
     return be.set(r, { ts: n, value: null }), null;
@@ -828,21 +828,21 @@ async function He(e, t, s) {
     const u = /* @__PURE__ */ new Date(), h = /* @__PURE__ */ new Date();
     if (p === "today") {
       h.setHours(0, 0, 0, 0);
-      const m = new Date(h);
-      return m.setDate(m.getDate() - 1), { start: h, end: u, prevStart: m, prevEnd: new Date(h) };
+      const g = new Date(h);
+      return g.setDate(g.getDate() - 1), { start: h, end: u, prevStart: g, prevEnd: new Date(h) };
     }
     if (p === "7d") {
       h.setDate(h.getDate() - 7);
-      const m = new Date(h), f = new Date(h);
-      return f.setDate(f.getDate() - 7), { start: h, end: u, prevStart: f, prevEnd: m };
+      const g = new Date(h), f = new Date(h);
+      return f.setDate(f.getDate() - 7), { start: h, end: u, prevStart: f, prevEnd: g };
     }
     if (p === "30d") {
       h.setDate(h.getDate() - 30);
-      const m = new Date(h), f = new Date(h);
-      return f.setDate(f.getDate() - 30), { start: h, end: u, prevStart: f, prevEnd: m };
+      const g = new Date(h), f = new Date(h);
+      return f.setDate(f.getDate() - 30), { start: h, end: u, prevStart: f, prevEnd: g };
     }
-    const g = /* @__PURE__ */ new Date();
-    return { start: h, end: u, prevStart: new Date(g.getTime() - 18e5), prevEnd: g };
+    const m = /* @__PURE__ */ new Date();
+    return { start: h, end: u, prevStart: new Date(m.getTime() - 18e5), prevEnd: m };
   })(s), o = await rt(e, t, i, r), l = await rt(e, t, n, a);
   return { current: o, previous: l, diff: o !== null && l !== null ? o - l : null, label: s };
 }
@@ -855,7 +855,7 @@ function K(e) {
   }
   return null;
 }
-async function ze(e, t, s, i, r) {
+async function je(e, t, s, i, r) {
   if (!e || !t) return [];
   const n = `${t}-${s.toISOString()}-${i.toISOString()}-${r}`, a = Date.now(), o = $e.get(n);
   if (o && a - o.ts < 3e4) return o.value;
@@ -863,12 +863,12 @@ async function ze(e, t, s, i, r) {
     ke[n] = a;
     const l = `history/period/${s.toISOString()}?filter_entity_id=${t}&end_time=${i.toISOString()}&minimal_response`, p = await e.callApi?.("GET", l), u = Array.isArray(p) ? p[0] : void 0;
     if (!u || !u.length) return $e.set(n, { ts: a, value: [] }), [];
-    const h = [], g = (i.getTime() - s.getTime()) / r;
-    for (let m = 0; m < r; m++) {
-      const f = s.getTime() + m * g, bt = f + g, Ie = [...u.filter((je) => {
-        const Be = new Date(je.last_changed).getTime();
+    const h = [], m = (i.getTime() - s.getTime()) / r;
+    for (let g = 0; g < r; g++) {
+      const f = s.getTime() + g * m, bt = f + m, Ie = [...u.filter((ze) => {
+        const Be = new Date(ze.last_changed).getTime();
         return Be >= f && Be < bt;
-      })].reverse().find((je) => b(je.state) !== null);
+      })].reverse().find((ze) => b(ze.state) !== null);
       h.push(Ie ? b(Ie.state) : NaN);
     }
     return $e.set(n, { ts: a, value: h }), h;
@@ -917,7 +917,7 @@ let E = class extends y {
     i.setDate(s.getDate() - e);
     const r = { ...this.historySeries };
     await Promise.all(this.config.metrics.filter((n) => n.entity).map(async (n) => {
-      const a = n.entity, o = await ze(this.hass, a, i, s, t);
+      const a = n.entity, o = await je(this.hass, a, i, s, t);
       r[a] = o;
     })), this.historySeries = r;
   }
@@ -936,7 +936,7 @@ let E = class extends y {
     return x(this.hass)(e, t);
   }
   renderMetric(e) {
-    const { value: t, text: s, entity: i } = ge(this.hass, e), r = yt(e, this.hass, this.config?.goals), n = ft(t, r), a = me(e, i), o = e.icon ?? i?.attributes?.icon;
+    const { value: t, text: s, entity: i } = me(this.hass, e), r = yt(e, this.hass, this.config?.goals), n = ft(t, r), a = ge(e, i), o = e.icon ?? i?.attributes?.icon;
     return c`
       <div class="metric ${this.config?.compact ? "compact" : ""}">
         <div class="label">
@@ -974,10 +974,10 @@ let E = class extends y {
       return c`
     <div style="display:flex; gap:6px; align-items:flex-end;">
       ${o.map((u, h) => {
-        const g = p > 0 && Number.isFinite(u) ? Math.max(u / p * 100, 4) : 4;
+        const m = p > 0 && Number.isFinite(u) ? Math.max(u / p * 100, 4) : 4;
         return c`<div style="text-align:center; flex:1;">
           <div
-            style="height:${g}px; background: var(--accent-color, var(--primary-color)); border-radius:6px;"
+            style="height:${m}px; background: var(--accent-color, var(--primary-color)); border-radius:6px;"
             title=${Number.isFinite(u) ? String(u) : "—"}
           ></div>
           ${l ? c`<div style="font-size:0.7rem; color:var(--secondary-text-color);">${l[h]}</div>` : ""}
@@ -1079,7 +1079,7 @@ let C = class extends y {
     i.setDate(s.getDate() - e);
     const r = { ...this.historySeries };
     await Promise.all(this.config.metrics.filter((n) => n.entity).map(async (n) => {
-      const a = n.entity, o = await ze(this.hass, a, i, s, t);
+      const a = n.entity, o = await je(this.hass, a, i, s, t);
       r[a] = o;
     })), this.historySeries = r;
   }
@@ -1100,12 +1100,12 @@ let C = class extends y {
     return s.includes("oxygen") || s.includes("spo2") ? { low: 92, normal: [95, 100] } : s.includes("respiratory") ? { low: 10, high: 24, normal: [12, 20] } : s.includes("resting") || s.includes("heart rate") ? { low: 45, high: 110, normal: [55, 95] } : s.includes("variability") || s.includes("hrv") ? { low: 15, normal: [20, 150] } : s.includes("glucose") ? { low: 70, high: 180, normal: [80, 140] } : e.ranges;
   }
   renderMetric(e) {
-    const { value: t, text: s, entity: i } = ge(this.hass, e), r = me(e, i), n = e.icon ?? i?.attributes?.icon, a = (function(u, h) {
+    const { value: t, text: s, entity: i } = me(this.hass, e), r = ge(e, i), n = e.icon ?? i?.attributes?.icon, a = (function(u, h) {
       if (u.zones_disabled) return;
-      const g = (function(m) {
-        return m.preset || m.entity;
+      const m = (function(g) {
+        return g.preset || g.entity;
       })(u);
-      return g ? u.ranges ? Array.isArray(u.ranges) ? { bands: u.ranges } : u.ranges : h && h[g] ? h[g] : u.preset && at[u.preset] ? at[u.preset] : void 0 : void 0;
+      return m ? u.ranges ? Array.isArray(u.ranges) ? { bands: u.ranges } : u.ranges : h && h[m] ? h[m] : u.preset && at[u.preset] ? at[u.preset] : void 0 : void 0;
     })(e, this.config?.zones) ?? e.ranges ?? this.defaultRanges(e, r), { status: o, band: l } = Jt(t, a), p = l?.label ?? (o === "low" ? this.localize("label.low") : o === "high" ? this.localize("label.high") : o === "normal" ? this.localize("label.ok") : "");
     return c`
       <div class="metric ${this.config?.compact ? "compact" : ""}">
@@ -1299,7 +1299,7 @@ let H = class extends y {
     i.setDate(s.getDate() - e);
     const r = { ...this.historySeries };
     await Promise.all(this.config.metrics.filter((n) => n.entity).map(async (n) => {
-      const a = n.entity, o = await ze(this.hass, a, i, s, t);
+      const a = n.entity, o = await je(this.hass, a, i, s, t);
       r[a] = o;
     })), this.historySeries = r;
   }
@@ -1313,7 +1313,7 @@ let H = class extends y {
     return e > 0 ? "mdi:arrow-up-bold" : e < 0 ? "mdi:arrow-down-bold" : "mdi:minus";
   }
   renderMetric(e) {
-    const { value: t, text: s, entity: i } = ge(this.hass, e), r = me(e, i), n = e.icon ?? i?.attributes?.icon, a = this.trends[e.entity ?? ""], o = this.previousValue(i), l = a?.diff !== void 0 ? a.diff : t !== null && o !== null ? t - o : null;
+    const { value: t, text: s, entity: i } = me(this.hass, e), r = ge(e, i), n = e.icon ?? i?.attributes?.icon, a = this.trends[e.entity ?? ""], o = this.previousValue(i), l = a?.diff !== void 0 ? a.diff : t !== null && o !== null ? t - o : null;
     return c`
       <div class="metric ${this.config?.compact ? "compact" : ""}">
         <div class="label">
@@ -1383,11 +1383,10 @@ let ie = class extends y {
     return { duration: b(this.hass?.states?.[e.duration_entity ?? ""]?.state), energy: b(this.hass?.states?.[e.energy_entity ?? ""]?.state), distance: b(this.hass?.states?.[e.distance_entity ?? ""]?.state) };
   }
   distanceUnit(e) {
-    const t = e?.distance_entity ?? this.activeWorkouts().find((s) => s.distance_entity)?.distance_entity;
-    return this.hass?.states?.[t ?? ""]?.attributes?.unit_of_measurement ?? "mi";
+    return this.hass?.states?.[e.distance_entity ?? ""]?.attributes?.unit_of_measurement ?? "mi";
   }
   renderValue(e, t) {
-    return t === "min" && e !== null ? he(e) : mt(e, t);
+    return t === "min" && e !== null ? he(e) : gt(e, t);
   }
   workoutMeta(e) {
     const t = e.preset;
@@ -1406,16 +1405,22 @@ let ie = class extends y {
     if (!this.config) return d;
     const e = this.activeWorkouts();
     if (!e.length) return d;
-    const t = { duration: 0, energy: 0, distance: 0 };
-    return e.forEach((s) => {
-      const i = this.workoutValues(s);
-      t.duration = i.duration !== null ? (t.duration ?? 0) + i.duration : t.duration, t.energy = i.energy !== null ? (t.energy ?? 0) + i.energy : t.energy, t.distance = i.distance !== null ? (t.distance ?? 0) + i.distance : t.distance;
-    }), c`
+    let t = 0, s = 0;
+    const i = /* @__PURE__ */ new Map();
+    e.forEach((n) => {
+      const a = this.workoutValues(n);
+      if (t += a.duration ?? 0, s += a.energy ?? 0, a.distance !== null) {
+        const o = this.distanceUnit(n);
+        i.set(o, (i.get(o) ?? 0) + a.distance);
+      }
+    });
+    const r = Array.from(i, ([n, a]) => this.renderValue(a, n));
+    return c`
       <div class="row total">
         <div>${this.localize("label.total")}</div>
-        <div class="value">${this.renderValue(t.duration, "min")}</div>
-        <div class="value">${this.renderValue(t.energy, "kcal")}</div>
-        ${e.some((s) => s.distance_entity) ? c`<div class="value">${this.renderValue(t.distance, this.distanceUnit())}</div>` : d}
+        <div class="value">${this.renderValue(t, "min")}</div>
+        <div class="value">${this.renderValue(s, "kcal")}</div>
+        ${e.some((n) => n.distance_entity) ? c`<div class="value">${r.join(" / ") || this.renderValue(null)}</div>` : d}
       </div>
     `;
   }
@@ -1486,7 +1491,7 @@ var Qt = Object.defineProperty, es = Object.getOwnPropertyDescriptor, ne = (e, t
   for (var r, n = i > 1 ? void 0 : i ? es(t, s) : t, a = e.length - 1; a >= 0; a--) (r = e[a]) && (n = (i ? r(t, s, n) : r(n)) || n);
   return i && n && Qt(t, s, n), n;
 };
-let z = class extends y {
+let j = class extends y {
   constructor() {
     super(...arguments), this.trends = {}, this.historySeries = {};
   }
@@ -1523,7 +1528,7 @@ let z = class extends y {
     i.setDate(s.getDate() - e);
     const r = { ...this.historySeries }, n = [...this.config.primary_metrics, ...this.config.secondary_metrics ?? []];
     await Promise.all(n.filter((a) => a.entity).map(async (a) => {
-      const o = a.entity, l = await ze(this.hass, o, i, s, t);
+      const o = a.entity, l = await je(this.hass, o, i, s, t);
       r[o] = l;
     })), this.historySeries = r;
   }
@@ -1549,7 +1554,7 @@ let z = class extends y {
     `;
   }
   renderPrimary(e) {
-    const { value: t, text: s, entity: i } = ge(this.hass, e), r = me(e, i), n = e.icon ?? i?.attributes?.icon, a = yt(e, this.hass, this.config?.goals), o = ft(t, a), l = e.unit_override ?? i?.attributes?.unit_of_measurement;
+    const { value: t, text: s, entity: i } = me(this.hass, e), r = ge(e, i), n = e.icon ?? i?.attributes?.icon, a = yt(e, this.hass, this.config?.goals), o = ft(t, a), l = e.unit_override ?? i?.attributes?.unit_of_measurement;
     return c`
       <div class="metric">
         <div class="label">
@@ -1568,7 +1573,7 @@ let z = class extends y {
     `;
   }
   renderSecondary(e) {
-    const { text: t, entity: s } = ge(this.hass, e), i = me(e, s), r = e.icon ?? s?.attributes?.icon, n = this.renderTrend(e, e.unit_override ?? s?.attributes?.unit_of_measurement);
+    const { text: t, entity: s } = me(this.hass, e), i = ge(e, s), r = e.icon ?? s?.attributes?.icon, n = this.renderTrend(e, e.unit_override ?? s?.attributes?.unit_of_measurement);
     return c`
       <div class="chip">
         ${r ? c`<ha-icon .icon=${r}></ha-icon>` : d}
@@ -1599,7 +1604,7 @@ let z = class extends y {
 function $(e, t, s) {
   e.dispatchEvent(new CustomEvent(t, { detail: s, bubbles: !0, composed: !0 }));
 }
-z.styles = [G, M`
+j.styles = [G, M`
       .primary-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1633,7 +1638,7 @@ z.styles = [G, M`
         inset: 0;
         border-radius: 50%;
       }
-    `], ne([w({ attribute: !1 })], z.prototype, "hass", 2), ne([_()], z.prototype, "config", 2), ne([_()], z.prototype, "trends", 2), ne([_()], z.prototype, "historySeries", 2), z = ne([k("fitness-overview-card")], z);
+    `], ne([w({ attribute: !1 })], j.prototype, "hass", 2), ne([_()], j.prototype, "config", 2), ne([_()], j.prototype, "trends", 2), ne([_()], j.prototype, "historySeries", 2), j = ne([k("fitness-overview-card")], j);
 const Z = [{ value: "current", label: "Current" }, { value: "today", label: "Today" }, { value: "7d", label: "7 days" }, { value: "30d", label: "30 days" }], q = [{ name: "entity", selector: { entity: {} } }, { name: "preset", selector: { select: { options: Object.values(A).map((e) => ({ value: e.id, label: e.name })) } } }, { name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }, { name: "unit_override", selector: { text: {} } }, { name: "decimals", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "goal", selector: { number: { min: 0, mode: "box" } } }, { name: "goal_entity", selector: { entity: {} } }, { name: "trend_entity", selector: { entity: {} } }, { name: "ranges", schema: [{ name: "low", selector: { number: { mode: "box" } } }, { name: "normal", selector: { text: {} } }, { name: "high", selector: { number: { mode: "box" } } }] }], fe = [{ name: "history", selector: { boolean: {} } }, { name: "history_window_days", selector: { number: { min: 1, max: 60, mode: "box" } } }, { name: "history_points", selector: { number: { min: 4, max: 120, mode: "box" } } }], lt = { steps: "steps", heart_rate_variability: "hrv_sdnn", hrv: "hrv_sdnn", heart_rate: "heart_rate", resting_heart_rate: "resting_heart_rate", oxygen_saturation: "spo2", respiratory_rate: "respiratory_rate", sleep_asleep: "asleep", sleep_in_bed: "in_bed", sleep_core: "sleep_core", sleep_deep: "sleep_deep", sleep_rem: "sleep_rem", sleep_unknown: "sleep_unknown", weight: "weight", bmi: "bmi", body_fat: "body_fat_percentage", vo2: "vo2_max", hydration: "hydration", distance_walking_running: "distance_walk_run", distance_cycling: "distance_cycling", active_energy: "active_energy", basal_energy: "basal_energy", flights_climbed: "flights_climbed", workout_duration: "workout_generic", workout_energy: "workout_generic", workout_duration_walking: "workout_walking", workout_energy_walking: "workout_walking", workout_distance_walking: "workout_walking", workout_duration_cycling: "workout_cycling", workout_energy_cycling: "workout_cycling", workout_distance_cycling: "workout_cycling", workout_duration_strength_training: "workout_strength_training", workout_energy_strength_training: "workout_strength_training", workout_duration_functional_strength: "workout_functional_strength", workout_energy_functional_strength: "workout_functional_strength", workout_duration_hiit: "workout_hiit", workout_energy_hiit: "workout_hiit" };
 function X(e) {
   if (!e?.states) return [];
@@ -1898,7 +1903,7 @@ var cs = Object.defineProperty, ds = Object.getOwnPropertyDescriptor, U = (e, t,
   return i && n && cs(t, s, n), n;
 };
 const hs = [{ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }, { name: "enabled", selector: { boolean: {} } }, { name: "duration_entity", selector: { entity: {} } }, { name: "energy_entity", selector: { entity: {} } }, { name: "distance_entity", selector: { entity: {} } }];
-let j = class extends y {
+let z = class extends y {
   constructor() {
     super(...arguments), this._suggestions = [], this._selected = {}, this._presetSelection = {};
   }
@@ -2042,7 +2047,7 @@ let j = class extends y {
     `;
   }
 };
-U([w({ attribute: !1 })], j.prototype, "hass", 2), U([_()], j.prototype, "_config", 2), U([_()], j.prototype, "_suggestions", 2), U([_()], j.prototype, "_selected", 2), U([_()], j.prototype, "_presetSelection", 2), j = U([k("fitness-workouts-card-editor")], j);
+U([w({ attribute: !1 })], z.prototype, "hass", 2), U([_()], z.prototype, "_config", 2), U([_()], z.prototype, "_suggestions", 2), U([_()], z.prototype, "_selected", 2), U([_()], z.prototype, "_presetSelection", 2), z = U([k("fitness-workouts-card-editor")], z);
 var us = Object.defineProperty, ps = Object.getOwnPropertyDescriptor, ce = (e, t, s, i) => {
   for (var r, n = i > 1 ? void 0 : i ? ps(t, s) : t, a = e.length - 1; a >= 0; a--) (r = e[a]) && (n = (i ? r(t, s, n) : r(n)) || n);
   return i && n && us(t, s, n), n;
@@ -2108,7 +2113,7 @@ const vt = JSON.parse('[{"entity_id":"sensor.jasons_iphone_health_oxygen_saturat
 function _s(e) {
   return vt.filter((t) => t.category === e);
 }
-function gs(e) {
+function ms(e) {
   return vt.find((t) => t.entity_id === e);
 }
 function F(e, t, s) {
@@ -2117,7 +2122,7 @@ function F(e, t, s) {
 F("fitness-activity-summary-card", "Fitness Activity Summary", "Shows configurable activity totals with goals."), F("fitness-vitals-card", "Fitness Vitals", "Displays heart metrics with optional thresholds."), F("fitness-sleep-card", "Fitness Sleep", "Summarises sleep totals and stage breakdown."), F("fitness-body-metrics-card", "Fitness Body Metrics", "Shows body metrics with trend indicators."), F("fitness-workouts-card", "Fitness Workouts", "Summarises workout energy/duration."), F("fitness-overview-card", "Fitness Overview", "Highlights primary and secondary metrics.");
 export {
   _s as byCategory,
-  gs as findMetric,
+  ms as findMetric,
   vt as metricCatalog
 };
 //# sourceMappingURL=fitness-cards.js.map

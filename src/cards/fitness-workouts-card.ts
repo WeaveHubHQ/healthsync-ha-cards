@@ -75,10 +75,8 @@ export class FitnessWorkoutsCard extends LitElement {
   }
 
   /** The distance entity's own unit; miles only when it reports none. */
-  private distanceUnit(item?: WorkoutMetricConfig): string {
-    const entityId = item?.distance_entity
-      ?? this.activeWorkouts().find((w) => w.distance_entity)?.distance_entity;
-    return this.hass?.states?.[entityId ?? ""]?.attributes?.unit_of_measurement ?? "mi";
+  private distanceUnit(item: WorkoutMetricConfig): string {
+    return this.hass?.states?.[item.distance_entity ?? ""]?.attributes?.unit_of_measurement ?? "mi";
   }
 
   private renderValue(value: number | null, unit?: string): string {
@@ -111,20 +109,26 @@ export class FitnessWorkoutsCard extends LitElement {
     if (!this.config) return nothing;
     const workouts = this.activeWorkouts();
     if (!workouts.length) return nothing;
-    const totals: WorkoutValues = { duration: 0, energy: 0, distance: 0 };
+    let duration = 0;
+    let energy = 0;
+    const distanceByUnit = new Map<string, number>();
     workouts.forEach((w) => {
       const vals = this.workoutValues(w);
-      totals.duration = vals.duration !== null ? (totals.duration ?? 0) + vals.duration : totals.duration;
-      totals.energy = vals.energy !== null ? (totals.energy ?? 0) + vals.energy : totals.energy;
-      totals.distance = vals.distance !== null ? (totals.distance ?? 0) + vals.distance : totals.distance;
+      duration += vals.duration ?? 0;
+      energy += vals.energy ?? 0;
+      if (vals.distance !== null) {
+        const unit = this.distanceUnit(w);
+        distanceByUnit.set(unit, (distanceByUnit.get(unit) ?? 0) + vals.distance);
+      }
     });
+    const distanceTotals = Array.from(distanceByUnit, ([unit, value]) => this.renderValue(value, unit));
     return html`
       <div class="row total">
         <div>${this.localize("label.total")}</div>
-        <div class="value">${this.renderValue(totals.duration, "min")}</div>
-        <div class="value">${this.renderValue(totals.energy, "kcal")}</div>
+        <div class="value">${this.renderValue(duration, "min")}</div>
+        <div class="value">${this.renderValue(energy, "kcal")}</div>
         ${workouts.some((w) => w.distance_entity)
-          ? html`<div class="value">${this.renderValue(totals.distance, this.distanceUnit())}</div>`
+          ? html`<div class="value">${distanceTotals.join(" / ") || this.renderValue(null)}</div>`
           : nothing}
       </div>
     `;
